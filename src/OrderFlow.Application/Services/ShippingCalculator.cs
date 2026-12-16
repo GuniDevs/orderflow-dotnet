@@ -19,7 +19,7 @@ public static class ShippingCalculator
             ShippingZone.National => (6m, 1.2m),
             _ => (20m, 4.5m),
         };
-        var kilos = Math.Ceiling(weightGrams / 1000m);
+        int kilos = Math.Ceiling(weightGrams / 1000m);
         return new Money(flat + perKilo * kilos, orderTotal.Currency);
     }
 }
