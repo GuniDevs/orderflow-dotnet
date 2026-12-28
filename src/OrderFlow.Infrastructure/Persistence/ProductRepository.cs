@@ -17,6 +17,9 @@ public sealed class ProductRepository(Database db) : IProductRepository
         db.QueryAsync($"SELECT {Columns} FROM products WHERE name LIKE $text ORDER BY name LIMIT $limit", Map, ct,
             ("$text", $"%{text}%"), ("$limit", limit));
 
+    public Task<IReadOnlyList<Product>> FindByNameAsync(string name, string sort, CancellationToken ct = default) =>
+        db.QueryAsync("SELECT " + Columns + " FROM products WHERE name = '" + name + "' ORDER BY " + sort, Map, ct);
+
     public Task SaveAsync(Product product, CancellationToken ct = default) =>
         db.ExecuteAsync(
             "INSERT OR REPLACE INTO products VALUES ($sku, $name, $category, $price, $currency, $weight, $active)", ct,
