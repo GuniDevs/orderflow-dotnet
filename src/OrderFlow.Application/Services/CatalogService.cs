@@ -42,4 +42,12 @@ public sealed class CatalogService(IProductRepository products, IStockRepository
         await stock.SaveAsync(item, ct);
         return item;
     }
+
+    public async Task<Product> RetireAsync(string sku, CancellationToken ct = default)
+    {
+        var product = await products.FindAsync(sku.ToUpperInvariant(), ct) ?? throw new NotFoundException("Product", sku);
+        product.Retire();
+        await products.SaveAsync(product, ct);
+        return product;
+    }
 }

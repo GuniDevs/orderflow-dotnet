@@ -23,6 +23,9 @@ public sealed class CatalogController(CatalogService catalog) : ControllerBase
     public async Task<IActionResult> Restock(string sku, [FromQuery] int quantity, CancellationToken ct) =>
         Ok(await catalog.RestockAsync(sku, quantity, ct));
 
+    [HttpPost("products/{sku}/retire")]
+    public async Task<IActionResult> Retire(string sku, CancellationToken ct) => Ok(await catalog.RetireAsync(sku, ct));
+
     [HttpPost("customers")]
     public async Task<IActionResult> Register(NewCustomer input, CancellationToken ct)
     {
